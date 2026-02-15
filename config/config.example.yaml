@@ -1,0 +1,84 @@
+# MT5 Connection
+mt5:
+  account_type: demo              # demo or live
+  account_number: 12345678
+  password: ${MT5_PASSWORD}       # From environment
+  server: ICMarkets-Demo
+  platform_id: mt5
+  timeout: 30                     # seconds
+
+# Trading Settings
+trading:
+  enabled: true
+  default_symbol: EURUSD
+  default_timeframe: H1           # H1, H4, D1
+  lot_size: 1.0                   # base lot
+  max_positions: 10               # max open positions
+  max_daily_trades: 20            # daily limit
+
+# Risk Management
+risk:
+  max_daily_loss_percent: 3.0     # stop trading if exceeded
+  max_weekly_loss_percent: 7.0
+  max_monthly_loss_percent: 10.0
+  max_drawdown_percent: 15.0
+  max_correlation: 0.8            # max allowed correlation
+
+# Strategies
+strategies:
+  signal_based:
+    ict:
+      enabled: true
+      weight: 0.55                # 55% weight in ensemble
+      min_confidence: 0.70
+    rtm:
+      enabled: true
+      weight: 0.30                # 30% weight
+      min_confidence: 0.65
+    momentum:
+      enabled: true
+      weight: 0.15                # 15% weight
+      min_confidence: 0.60
+  
+  portfolio_managed:
+    grid:
+      enabled: true
+      levels: 5                   # grid levels
+      spacing_pips: 20
+    martingale:
+      enabled: false              # disabled by default
+    hedge:
+      enabled: false
+
+# Sessions (Tokyo/London/NY)
+sessions:
+  tokyo:
+    start: "00:00"
+    end: "09:00"
+    utc_offset: 0
+    active: true
+  london:
+    start: "08:00"
+    end: "17:00"
+    utc_offset: 0
+    active: true
+  new_york:
+    start: "13:00"
+    end: "22:00"
+    utc_offset: 0
+    active: true
+
+# Monitoring
+monitoring:
+  enabled: true
+  health_check_interval: 60       # seconds
+  performance_log_interval: 300   # seconds
+
+# Notifications
+notifications:
+  telegram:
+    enabled: true
+    bot_token: ${TELEGRAM_BOT_TOKEN}
+    chat_id: ${TELEGRAM_CHAT_ID}
+  email:
+    enabled: false

@@ -1,0 +1,46 @@
+# Example strategies configuration - copy to strategies.yaml and customize
+
+strategies:
+  ict_strategy:
+    enabled: true
+    name: "ICT Market Structure Strategy"
+    timeframe: 3600
+    parameters:
+      order_block_size: 50
+      fvg_threshold: 0.0001
+      entry_signal_strength: 0.75
+  
+  rtm_strategy:
+    enabled: false
+    name: "RTM/Quasimodo Strategy"
+    timeframe: 3600
+    parameters:
+      min_bar_length: 5
+      entry_ratio: 0.618
+  
+  momentum_strategy:
+    enabled: true
+    name: "Momentum/Trend Following"
+    timeframe: 3600
+    parameters:
+      rsi_overbought: 70
+      rsi_oversold: 30
+      trend_strength_min: 50
+  
+  breakout_strategy:
+    enabled: true
+    name: "Breakout Strategy"
+    timeframe: 3600
+    parameters:
+      breakout_window: 20
+      confirmed_breakout: true
+      min_volume_increase: 1.5
+  
+  grid_strategy:
+    enabled: false
+    name: "Grid Trading"
+    timeframe: 3600
+    parameters:
+      grid_levels: 10
+      grid_spacing: 0.001
+      position_limit: 100000

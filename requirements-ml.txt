@@ -1,0 +1,6 @@
+# Machine Learning dependencies
+torch>=2.0.0
+tensorflow>=2.10.0
+xgboost>=1.6.0
+joblib>=1.1.0
+optuna>=2.10.0

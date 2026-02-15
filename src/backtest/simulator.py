@@ -1,0 +1,1 @@
+"""Event simulator for backtesting."""

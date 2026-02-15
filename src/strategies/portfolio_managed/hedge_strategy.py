@@ -1,0 +1,1 @@
+"""Hedge system strategy."""

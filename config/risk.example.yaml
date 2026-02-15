@@ -1,0 +1,37 @@
+# Position Sizing
+position_sizing:
+  method: kelly                   # kelly, fixed_percent, atr_based
+  kelly_fraction: 0.25            # Conservative Kelly (25%)
+  fixed_percent: 2.0              # 2% per trade (if fixed_percent)
+  atr_multiplier: 2.0             # ATR-based sizing multiplier
+
+# Stop Loss & Take Profit
+stops:
+  default_sl_pips: 20
+  default_tp_pips: 40
+  use_trailing_stop: true
+  trailing_distance_pips: 10
+  breakeven_trigger_pips: 15
+
+# Correlation Limits
+correlation:
+  max_single_correlation: 0.8    # Max correlation for adding position
+  max_portfolio_correlation: 0.6 # Max average portfolio correlation
+  dynamic_adjustment: true       # Adjust based on correlation regime
+  lookback_periods: 100          # Periods for correlation calculation
+
+# Drawdown Protection
+drawdown:
+  max_daily_drawdown: 3.0        # Percent
+  max_weekly_drawdown: 7.0
+  max_monthly_drawdown: 10.0
+  max_overall_drawdown: 15.0
+  pause_on_limit: true           # Pause trading if limit hit
+  reduce_size_at_percent: 5.0    # Reduce size if drawdown reaches this
+
+# Trade Limits
+limits:
+  max_daily_trades: 20
+  max_concurrent_positions: 10
+  max_exposure_percent: 50.0     # Max total exposure
+  min_time_between_trades: 300   # Seconds (5 min)

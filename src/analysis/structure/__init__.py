@@ -1,0 +1,1 @@
+"""ICT market structure analysis."""

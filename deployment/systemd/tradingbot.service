@@ -1,0 +1,29 @@
+# Systemd Service Unit
+
+[Unit]
+Description=TradingBot_v2 - Advanced Trading System
+After=network.target postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=tradingbot
+WorkingDirectory=/home/tradingbot/TradingBot_v2
+EnvironmentFile=/home/tradingbot/TradingBot_v2/.env
+ExecStart=/home/tradingbot/TradingBot_v2/.venv/bin/python src/main.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Resource limits
+MemoryLimit=4G
+CPUQuota=80%
+
+# Security
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/home/tradingbot/TradingBot_v2/logs /home/tradingbot/TradingBot_v2/data
+
+[Install]
+WantedBy=multi-user.target

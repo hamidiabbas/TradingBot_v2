@@ -1,0 +1,57 @@
+# Trading session schedules - copy to session_schedules.yaml
+
+sessions:
+  # Times in UTC
+  asia:
+    name: "Asian Session"
+    start: "21:00"
+    end: "05:30"
+    timezone: "UTC"
+    active_symbols:
+      - "EURUSD"
+      - "GBPUSD"
+      - "USDJPY"
+      - "AUDNZD"
+  
+  london:
+    name: "London Session"
+    start: "07:00"
+    end: "15:30"
+    timezone: "UTC"
+    active_symbols:
+      - "EURUSD"
+      - "GBPUSD"
+      - "USDJPY"
+      - "EURGBP"
+  
+  newyork:
+    name: "New York Session"
+    start: "12:30"
+    end: "21:00"
+    timezone: "UTC"
+    active_symbols:
+      - "EURUSD"
+      - "GBPUSD"
+      - "USDJPY"
+      - "USDCAD"
+  
+  overlap_london_newyork:
+    name: "London-New York Overlap"
+    start: "12:30"
+    end: "15:30"
+    timezone: "UTC"
+    volatility_multiplier: 1.5
+    trading_intensity: "high"
+
+market_hours:
+  monday: "21:00 (Tokyo) - 17:00 (New York)"
+  tuesday: "21:00 (Tokyo) - 17:00 (New York)"
+  wednesday: "21:00 (Tokyo) - 17:00 (New York)"
+  thursday: "21:00 (Tokyo) - 17:00 (New York)"
+  friday: "21:00 (Tokyo) - 16:00 (New York)"
+  saturday: "closed"
+  sunday: "21:00 (Tokyo)"
+
+holidays:
+  - "2026-01-01"  # New Year
+  - "2026-12-25"  # Christmas
